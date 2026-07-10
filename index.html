@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Phosphor Icons for modern icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" id="newChatBtn">
+                    <i class="ph ph-plus"></i>
+                    <span>새로운 채팅</span>
+                </button>
+                <button class="icon-btn toggle-sidebar-btn" id="closeSidebarBtn">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            
+            <div class="history-list">
+                <div class="history-group">
+                    <div class="history-title">오늘</div>
+                    <button class="history-item active">
+                        <i class="ph ph-chat-teardrop-text"></i>
+                        <span class="truncate">FastAPI 연동 프론트엔드 개발</span>
+                    </button>
+                    <button class="history-item">
+                        <i class="ph ph-chat-teardrop-text"></i>
+                        <span class="truncate">UI/UX 디자인 기획</span>
+                    </button>
+                </div>
+                <div class="history-group">
+                    <div class="history-title">이전 7일</div>
+                    <button class="history-item">
+                        <i class="ph ph-chat-teardrop-text"></i>
+                        <span class="truncate">웹소켓 통신 테스트</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="profile-btn">
+                    <div class="avatar">
+                        <i class="ph ph-user"></i>
+                    </div>
+                    <span>사용자</span>
+                </button>
+                <button class="icon-btn settings-btn">
+                    <i class="ph ph-gear"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <button class="icon-btn toggle-sidebar-btn" id="openSidebarBtn">
+                    <i class="ph ph-list"></i>
+                </button>
+                <div class="model-selector">
+                    <span class="model-name">AI Assistant v1.0</span>
+                    <i class="ph ph-caret-down"></i>
+                </div>
+                <div class="topbar-actions">
+                    <button class="icon-btn"><i class="ph ph-share-network"></i></button>
+                </div>
+            </header>
+
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">
+                        <i class="ph-fill ph-sparkle"></i>
+                    </div>
+                    <h1>무엇을 도와드릴까요?</h1>
+                    <div class="suggestion-grid">
+                        <button class="suggestion-card">
+                            <i class="ph ph-code"></i>
+                            <div class="suggestion-text">
+                                <span class="primary">FastAPI 연동 코드 작성</span>
+                                <span class="secondary">파이썬 백엔드와 연결하기</span>
+                            </div>
+                        </button>
+                        <button class="suggestion-card">
+                            <i class="ph ph-paint-brush"></i>
+                            <div class="suggestion-text">
+                                <span class="primary">CSS 애니메이션 추가</span>
+                                <span class="secondary">부드러운 화면 전환 효과</span>
+                            </div>
+                        </button>
+                        <button class="suggestion-card">
+                            <i class="ph ph-bug"></i>
+                            <div class="suggestion-text">
+                                <span class="primary">에러 해결 도와줘</span>
+                                <span class="secondary">CORS 정책 오류 해결</span>
+                            </div>
+                        </button>
+                        <button class="suggestion-card">
+                            <i class="ph ph-lightbulb"></i>
+                            <div class="suggestion-text">
+                                <span class="primary">새로운 아이디어 제안</span>
+                                <span class="secondary">서비스 기획 브레인스토밍</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="messages-wrapper" id="messagesWrapper" style="display: none;">
+                    <!-- Messages will be injected here by JS -->
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-container">
+                    <button class="icon-btn attach-btn">
+                        <i class="ph ph-paperclip"></i>
+                    </button>
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="메시지를 입력하세요..." 
+                        rows="1"
+                        autocomplete="off"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" disabled>
+                        <i class="ph-fill ph-arrow-up"></i>
+                    </button>
+                </div>
+                <div class="footer-disclaimer">
+                    AI는 실수를 할 수 있습니다. 중요한 정보는 확인하세요.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
